@@ -1,0 +1,9 @@
+terminal length 0
+sh ip int brief
+show ip route
+show ip arp
+show ver
+show cdp neighbor
+show vlan brief
+show interfaces status
+show running-config

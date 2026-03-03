@@ -1,0 +1,834 @@
+Help on class CiscoIosSSH in module netmiko.cisco.cisco_ios
+
+class CCiissccooIIoossSSSSHH(CiscoIosBase)
+ |  CiscoIosSSH(
+ |      ip: str = '',
+ |      host: str = '',
+ |      username: str = '',
+ |      password: Optional[str] = None,
+ |      secret: str = '',
+ |      port: Optional[int] = None,
+ |      device_type: str = '',
+ |      verbose: bool = False,
+ |      global_delay_factor: float = 1.0,
+ |      global_cmd_verify: Optional[bool] = None,
+ |      use_keys: bool = False,
+ |      key_file: Optional[str] = None,
+ |      pkey: Optional[paramiko.PKey] = None,
+ |      passphrase: Optional[str] = None,
+ |      disabled_algorithms: Optional[Dict[str, Any]] = None,
+ |      disable_sha2_fix: bool = False,
+ |      allow_agent: bool = False,
+ |      ssh_strict: bool = False,
+ |      system_host_keys: bool = False,
+ |      alt_host_keys: bool = False,
+ |      alt_key_file: str = '',
+ |      ssh_config_file: Optional[str] = None,
+ |      conn_timeout: int = 10,
+ |      auth_timeout: Optional[int] = None,
+ |      banner_timeout: int = 15,
+ |      blocking_timeout: int = 20,
+ |      timeout: int = 100,
+ |      session_timeout: int = 60,
+ |      read_timeout_override: Optional[float] = None,
+ |      keepalive: int = 0,
+ |      default_enter: Optional[str] = None,
+ |      response_return: Optional[str] = None,
+ |      serial_settings: Optional[Dict[str, Any]] = None,
+ |      fast_cli: bool = True,
+ |      _legacy_mode: bool = False,
+ |      session_log: Optional[SessionLog] = None,
+ |      session_log_record_writes: bool = False,
+ |      session_log_file_mode: str = 'write',
+ |      allow_auto_change: bool = False,
+ |      encoding: str = 'utf-8',
+ |      sock: Optional[socket.socket] = None,
+ |      sock_telnet: Optional[Dict[str, Any]] = None,
+ |      auto_connect: bool = True,
+ |      delay_factor_compat: bool = False,
+ |      disable_lf_normalization: bool = False
+ |  ) -> None
+ |
+ |  Cisco IOS SSH driver.
+ |
+ |  Method resolution order:
+ |      CiscoIosSSH
+ |      CiscoIosBase
+ |      netmiko.cisco_base_connection.CiscoBaseConnection
+ |      netmiko.base_connection.BaseConnection
+ |      builtins.object
+ |
+ |  Methods inherited from CiscoIosBase:
+ |
+ |  cchheecckk__ccoonnffiigg__mmooddee(
+ |      self,
+ |      check_string: str = ')#',
+ |      pattern: str = '[>#]',
+ |      force_regex: bool = False
+ |  ) -> bool
+ |      Checks if the device is in configuration mode or not.
+ |
+ |      Cisco IOS devices abbreviate the prompt at 20 chars in config mode
+ |
+ |  ssaavvee__ccoonnffiigg(
+ |      self,
+ |      cmd: str = 'write mem',
+ |      confirm: bool = False,
+ |      confirm_response: str = ''
+ |  ) -> str
+ |      Saves Config Using Copy Run Start
+ |
+ |  sseessssiioonn__pprreeppaarraattiioonn(self) -> None
+ |      Prepare the session after the connection has been established.
+ |
+ |  sseett__bbaassee__pprroommpptt(
+ |      self,
+ |      pri_prompt_terminator: str = '#',
+ |      alt_prompt_terminator: str = '>',
+ |      delay_factor: float = 1.0,
+ |      pattern: Optional[str] = None
+ |  ) -> str
+ |      Cisco IOS/IOS-XE abbreviates the prompt at 20-chars in config mode.
+ |
+ |      Consequently, abbreviate the base_prompt
+ |
+ |  ----------------------------------------------------------------------
+ |  Methods inherited from netmiko.cisco_base_connection.CiscoBaseConnection:
+ |
+ |  cchheecckk__eennaabbllee__mmooddee(self, check_string: str = '#') -> bool
+ |      Check if in enable mode. Return boolean.
+ |
+ |  cclleeaannuupp(self, command: str = 'exit') -> None
+ |      Gracefully exit the SSH session.
+ |
+ |  ccoonnffiigg__mmooddee(
+ |      self,
+ |      config_command: str = 'configure terminal',
+ |      pattern: str = '',
+ |      re_flags: int = 0
+ |  ) -> str
+ |      Enter into config_mode.
+ |
+ |      :param config_command: Configuration command to send to the device
+ |      :type config_command: str
+ |
+ |      :param pattern: Pattern to terminate reading of channel
+ |      :type pattern: str
+ |
+ |      :param re_flags: Regular expression flags
+ |      :type re_flags: RegexFlag
+ |
+ |  eennaabbllee(
+ |      self,
+ |      cmd: str = 'enable',
+ |      pattern: str = 'ssword',
+ |      enable_pattern: Optional[str] = None,
+ |      check_state: bool = True,
+ |      re_flags: int = re.IGNORECASE
+ |  ) -> str
+ |      Enter enable mode.
+ |
+ |  eexxiitt__ccoonnffiigg__mmooddee(self, exit_config: str = 'end', pattern: str = '#.*') -> str
+ |      Exit from configuration mode.
+ |
+ |  eexxiitt__eennaabbllee__mmooddee(self, exit_command: str = 'disable') -> str
+ |      Exits enable (privileged exec) mode.
+ |
+ |  sseerriiaall__llooggiinn(
+ |      self,
+ |      pri_prompt_terminator: str = '\\#\\s*$',
+ |      alt_prompt_terminator: str = '>\\s*$',
+ |      username_pattern: str = '(?:user:|username|login)',
+ |      pwd_pattern: str = 'assword',
+ |      delay_factor: float = 1.0,
+ |      max_loops: int = 20
+ |  ) -> str
+ |
+ |  tteellnneett__llooggiinn(
+ |      self,
+ |      pri_prompt_terminator: str = '\\#\\s*$',
+ |      alt_prompt_terminator: str = '>\\s*$',
+ |      username_pattern: str = '(?:user:|username|login|user name)',
+ |      pwd_pattern: str = 'assword',
+ |      delay_factor: float = 1.0,
+ |      max_loops: int = 20
+ |  ) -> str
+ |      Telnet login. Can be username/password or just password.
+ |
+ |  ----------------------------------------------------------------------
+ |  Methods inherited from netmiko.base_connection.BaseConnection:
+ |
+ |  ____eenntteerr____(self) -> BaseConnection
+ |      Establish a session using a Context Manager.
+ |
+ |  ____eexxiitt____(
+ |      self,
+ |      exc_type: Optional[Type[BaseException]],
+ |      exc_value: Optional[BaseException],
+ |      traceback: Optional[TracebackType]
+ |  ) -> None
+ |      Gracefully close connection on Context Manager exit.
+ |
+ |  ____iinniitt____(
+ |      self,
+ |      ip: str = '',
+ |      host: str = '',
+ |      username: str = '',
+ |      password: Optional[str] = None,
+ |      secret: str = '',
+ |      port: Optional[int] = None,
+ |      device_type: str = '',
+ |      verbose: bool = False,
+ |      global_delay_factor: float = 1.0,
+ |      global_cmd_verify: Optional[bool] = None,
+ |      use_keys: bool = False,
+ |      key_file: Optional[str] = None,
+ |      pkey: Optional[paramiko.PKey] = None,
+ |      passphrase: Optional[str] = None,
+ |      disabled_algorithms: Optional[Dict[str, Any]] = None,
+ |      disable_sha2_fix: bool = False,
+ |      allow_agent: bool = False,
+ |      ssh_strict: bool = False,
+ |      system_host_keys: bool = False,
+ |      alt_host_keys: bool = False,
+ |      alt_key_file: str = '',
+ |      ssh_config_file: Optional[str] = None,
+ |      conn_timeout: int = 10,
+ |      auth_timeout: Optional[int] = None,
+ |      banner_timeout: int = 15,
+ |      blocking_timeout: int = 20,
+ |      timeout: int = 100,
+ |      session_timeout: int = 60,
+ |      read_timeout_override: Optional[float] = None,
+ |      keepalive: int = 0,
+ |      default_enter: Optional[str] = None,
+ |      response_return: Optional[str] = None,
+ |      serial_settings: Optional[Dict[str, Any]] = None,
+ |      fast_cli: bool = True,
+ |      _legacy_mode: bool = False,
+ |      session_log: Optional[SessionLog] = None,
+ |      session_log_record_writes: bool = False,
+ |      session_log_file_mode: str = 'write',
+ |      allow_auto_change: bool = False,
+ |      encoding: str = 'utf-8',
+ |      sock: Optional[socket.socket] = None,
+ |      sock_telnet: Optional[Dict[str, Any]] = None,
+ |      auto_connect: bool = True,
+ |      delay_factor_compat: bool = False,
+ |      disable_lf_normalization: bool = False
+ |  ) -> None
+ |              Initialize attributes for establishing connection to target device.
+ |
+ |              :param ip: IP address of target device. Not required if `host` is
+ |                  provided.
+ |
+ |              :param host: Hostname of target device. Not required if `ip` is
+ |                      provided.
+ |
+ |              :param username: Username to authenticate against target device if
+ |                      required.
+ |
+ |              :param password: Password to authenticate against target device if
+ |                      required.
+ |
+ |              :param secret: The enable password if target device requires one.
+ |
+ |              :param port: The destination port used to connect to the target
+ |                      device.
+ |
+ |              :param device_type: Class selection based on device type.
+ |
+ |              :param verbose: Enable additional messages to standard output.
+ |
+ |              :param global_delay_factor: Multiplication factor affecting Netmiko delays (default: 1).
+ |
+ |              :param use_keys: Connect to target device using SSH keys.
+ |
+ |              :param key_file: Filename path of the SSH key file to use.
+ |
+ |              :param pkey: SSH key object to use.
+ |
+ |              :param passphrase: Passphrase to use for encrypted key; password will be used for key
+ |                      decryption if not specified.
+ |
+ |              :param disabled_algorithms: Dictionary of SSH algorithms to disable. Refer to the Paramiko
+ |                      documentation for a description of the expected format.
+ |
+ |              :param disable_sha2_fix: Boolean that fixes Paramiko issue with missing server-sig-algs
+ |                  https://github.com/paramiko/paramiko/issues/1961 (default: False)
+ |
+ |              :param allow_agent: Enable use of SSH key-agent.
+ |
+ |              :param ssh_strict: Automatically reject unknown SSH host keys (default: False, which
+ |                      means unknown SSH host keys will be accepted).
+ |
+ |              :param system_host_keys: Load host keys from the users known_hosts file.
+ |
+ |              :param alt_host_keys: If `True` host keys will be loaded from the file specified in
+ |                      alt_key_file.
+ |
+ |              :param alt_key_file: SSH host key file to use (if alt_host_keys=True).
+ |
+ |              :param ssh_config_file: File name of OpenSSH configuration file.
+ |
+ |              :param conn_timeout: TCP connection timeout.
+ |
+ |              :param session_timeout: Set a timeout for parallel requests.
+ |
+ |              :param auth_timeout: Set a timeout (in seconds) to wait for an authentication response.
+ |
+ |              :param banner_timeout: Set a timeout to wait for the SSH banner (pass to Paramiko).
+ |
+ |              :param read_timeout_override: Set a timeout that will override the default read_timeout
+ |                      of both send_command and send_command_timing. This is useful for 3rd party
+ |                      libraries where directly accessing method arguments might be impractical.
+ |
+ |              :param keepalive: Send SSH keepalive packets at a specific interval, in seconds.
+ |                      Currently defaults to 0, for backwards compatibility (it will not attempt
+ |                      to keep the connection alive).
+ |
+ |              :param default_enter: Character(s) to send to correspond to enter key (default:
+ |      ).
+ |
+ |              :param response_return: Character(s) to use in normalized return data to represent
+ |                      enter key (default:
+ |      )
+ |
+ |              :param serial_settings: Dictionary of settings for use with serial port (pySerial).
+ |
+ |              :param fast_cli: Provide a way to optimize for performance. Converts select_delay_factor
+ |                      to select smallest of global and specific. Sets default global_delay_factor to .1
+ |                      (default: True)
+ |
+ |              :param session_log: File path, SessionLog object, or BufferedIOBase subclass object
+ |                      to write the session log to.
+ |
+ |              :param session_log_record_writes: The session log generally only records channel reads due
+ |                      to eliminate command duplication due to command echo. You can enable this if you
+ |                      want to record both channel reads and channel writes in the log (default: False).
+ |
+ |              :param session_log_file_mode: "write" or "append" for session_log file mode
+ |                      (default: "write")
+ |
+ |              :param allow_auto_change: Allow automatic configuration changes for terminal settings.
+ |                      (default: False)
+ |
+ |              :param encoding: Encoding to be used when writing bytes to the output channel.
+ |                      (default: "utf-8")
+ |
+ |              :param sock: An open socket or socket-like object (such as a `.Channel`) to use for
+ |                      communication to the target host (default: None).
+ |
+ |              :param sock_telnet: A dictionary of telnet socket parameters (SOCKS proxy). See
+ |                      telnet_proxy.py code for details.
+ |
+ |              :param global_cmd_verify: Control whether command echo verification is enabled or disabled
+ |                      (default: None). Global attribute takes precedence over function `cmd_verify`
+ |                      argument. Value of `None` indicates to use function `cmd_verify` argument.
+ |
+ |              :param auto_connect: Control whether Netmiko automatically establishes the connection as
+ |                      part of the object creation (default: True).
+ |
+ |              :param delay_factor_compat: Set send_command and send_command_timing back to using Netmiko
+ |                      3.x behavior for delay_factor/global_delay_factor/max_loops. This argument will be
+ |                      eliminated in Netmiko 5.x (default: False).
+ |
+ |              :param disable_lf_normalization: Disable Netmiko's linefeed normalization behavior
+ |                      (default: False)
+ |
+ |  cclleeaarr__bbuuffffeerr(
+ |      self,
+ |      backoff: bool = True,
+ |      backoff_max: float = 3.0,
+ |      delay_factor: Optional[float] = None
+ |  ) -> str
+ |      Read any data available in the channel.
+ |
+ |  ccoommmmaanndd__eecchhoo__rreeaadd(self, cmd: str, read_timeout: float) -> str
+ |
+ |  ccoommmmiitt(self) -> str
+ |      Commit method for platforms that support this.
+ |
+ |  ddiissaabbllee__ppaaggiinngg(
+ |      self,
+ |      command: str = 'terminal length 0',
+ |      delay_factor: Optional[float] = None,
+ |      cmd_verify: bool = True,
+ |      pattern: Optional[str] = None
+ |  ) -> str
+ |      Disable paging default to a Cisco CLI method.
+ |
+ |      :param command: Device command to disable pagination of output
+ |
+ |      :param delay_factor: Deprecated in Netmiko 4.x. Will be eliminated in Netmiko 5.
+ |
+ |      :param cmd_verify: Verify command echo before proceeding (default: True).
+ |
+ |      :param pattern: Pattern to terminate reading of channel
+ |
+ |  ddiissccoonnnneecctt(self) -> None
+ |      Try to gracefully close the session.
+ |
+ |  eessttaabblliisshh__ccoonnnneeccttiioonn(self, width: int = 511, height: int = 1000) -> None
+ |      Establish SSH connection to the network device
+ |
+ |      Timeout will generate a NetmikoTimeoutException
+ |      Authentication failure will generate a NetmikoAuthenticationException
+ |
+ |      :param width: Specified width of the VT100 terminal window (default: 511)
+ |      :type width: int
+ |
+ |      :param height: Specified height of the VT100 terminal window (default: 1000)
+ |      :type height: int
+ |
+ |  ffiinndd__pprroommpptt(self, delay_factor: float = 1.0, pattern: Optional[str] = None) -> str
+ |      Finds the current network device prompt, last line only.
+ |
+ |      :param delay_factor: See __init__: global_delay_factor
+ |      :type delay_factor: int
+ |
+ |      :param pattern: Regular expression pattern to read until (not used in
+ |      most situations).
+ |
+ |  iiss__aalliivvee(self) -> bool
+ |      Returns a boolean flag with the state of the connection.
+ |
+ |  nnoorrmmaalliizzee__ccmmdd(self, command: str) -> str
+ |      Normalize CLI commands to have a single trailing newline.
+ |
+ |      :param command: Command that may require line feed to be normalized
+ |      :type command: str
+ |
+ |  nnoorrmmaalliizzee__lliinneeffeeeeddss(self, a_string: str) -> str
+ |      Convert `
+ |      `,`
+ |      `, `
+ |      ` to `
+ |      .`
+ |
+ |              :param a_string: A string that may have non-normalized line feeds
+ |                  i.e. output returned from device, or a device prompt
+ |              :type a_string: str
+ |
+ |  ppaarraammiikkoo__cclleeaannuupp(self) -> None
+ |      Cleanup Paramiko to try to gracefully handle SSH session ending.
+ |
+ |  rreeaadd__cchhaannnneell(self) -> str
+ |      Generic handler that will read all the data from given channel.
+ |
+ |  rreeaadd__cchhaannnneell__ttiimmiinngg(
+ |      self,
+ |      last_read: float = 2.0,
+ |      read_timeout: float = 120.0,
+ |      delay_factor: Optional[float] = None,
+ |      max_loops: Optional[int] = None
+ |  ) -> str
+ |      Read data on the channel based on timing delays.
+ |
+ |      General pattern is keep reading until no new data is read.
+ |
+ |      Once no new data is read wait `last_read` amount of time (one last read).
+ |      As long as no new data, then return data.
+ |
+ |      Setting `read_timeout` to zero will cause read_channel_timing to never expire based
+ |      on an absolute timeout. It will only complete based on timeout based on there being
+ |      no new data.
+ |
+ |      :param last_read: Amount of time to wait before performing one last read (under the
+ |          idea that we should be done reading at this point and there should be no new
+ |          data).
+ |
+ |      :param read_timeout: Absolute timer for how long Netmiko should keep reading data on
+ |          the channel (waiting for there to be no new data). Will raise ReadTimeout if this
+ |          timeout expires. A read_timeout value of 0 will cause the read-loop to never timeout
+ |          (i.e. Netmiko will keep reading indefinitely until there is no new data and last_read
+ |          passes).
+ |
+ |      :param delay_factor: Deprecated in Netmiko 4.x. Will be eliminated in Netmiko 5.
+ |
+ |      :param max_loops: Deprecated in Netmiko 4.x. Will be eliminated in Netmiko 5.
+ |
+ |  rreeaadd__uunnttiill__ppaatttteerrnn(
+ |      self,
+ |      pattern: str = '',
+ |      read_timeout: float = 10.0,
+ |      re_flags: int = 0,
+ |      max_loops: Optional[int] = None
+ |  ) -> str
+ |      Read channel until pattern is detected.
+ |
+ |      Will return string up to and including pattern.
+ |
+ |      Returns ReadTimeout if pattern not detected in read_timeout seconds.
+ |
+ |      :param pattern: Regular expression pattern used to identify that reading is done.
+ |
+ |      :param read_timeout: maximum time to wait looking for pattern. Will raise ReadTimeout.
+ |          A read_timeout value of 0 will cause the loop to never timeout (i.e. it will keep
+ |          reading indefinitely until pattern is detected.
+ |
+ |      :param re_flags: regex flags used in conjunction with pattern (defaults to no flags).
+ |
+ |      :param max_loops: Deprecated in Netmiko 4.x. Will be eliminated in Netmiko 5.
+ |
+ |  rreeaadd__uunnttiill__pprroommpptt(
+ |      self,
+ |      read_timeout: float = 10.0,
+ |      read_entire_line: bool = False,
+ |      re_flags: int = 0,
+ |      max_loops: Optional[int] = None
+ |  ) -> str
+ |      Read channel up to and including self.base_prompt.
+ |
+ |  rreeaadd__uunnttiill__pprroommpptt__oorr__ppaatttteerrnn(
+ |      self,
+ |      pattern: str = '',
+ |      read_timeout: float = 10.0,
+ |      read_entire_line: bool = False,
+ |      re_flags: int = 0,
+ |      max_loops: Optional[int] = None
+ |  ) -> str
+ |      Read until either self.base_prompt or pattern is detected.
+ |
+ |  rruunn__ttttpp(
+ |      self,
+ |      template: Union[str, bytes, 'PathLike[Any]'],
+ |      res_kwargs: Optional[Dict[str, Any]] = None,
+ |      **kwargs: Any
+ |  ) -> Any
+ |      Run TTP template parsing by using input parameters to collect
+ |      devices output.
+ |
+ |      :param template: template content, OS path to template or reference
+ |          to template within TTP templates collection in
+ |          ttp://path/to/template.txt format
+ |
+ |      :param res_kwargs: ``**res_kwargs`` arguments to pass to TTP result method
+ |
+ |      :param kwargs: any other ``**kwargs`` to use for TTP object instantiation
+ |
+ |      TTP template must have inputs defined together with below parameters.
+ |
+ |      :param method: name of Netmiko connection object method to call, default ``send_command``
+ |
+ |      :param kwargs: Netmiko connection object method arguments
+ |
+ |      :param commands: list of commands to collect
+ |
+ |      Inputs' load could be of one of the supported formats and controlled by input's ``load``
+ |      attribute, supported values - python, yaml or json. For each input output collected
+ |      from device and parsed accordingly.
+ |
+ |  sseelleecctt__ddeellaayy__ffaaccttoorr(self, delay_factor: float) -> float
+ |      Choose the greater of delay_factor or self.global_delay_factor (default).
+ |      In fast_cli choose the lesser of delay_factor of self.global_delay_factor.
+ |
+ |      :param delay_factor: See __init__: global_delay_factor
+ |      :type delay_factor: int
+ |
+ |  sseenndd__ccoommmmaanndd(
+ |      self,
+ |      command_string: str,
+ |      expect_string: Optional[str] = None,
+ |      read_timeout: float = 10.0,
+ |      delay_factor: Optional[float] = None,
+ |      max_loops: Optional[int] = None,
+ |      auto_find_prompt: bool = True,
+ |      strip_prompt: bool = True,
+ |      strip_command: bool = True,
+ |      normalize: bool = True,
+ |      use_textfsm: bool = False,
+ |      textfsm_template: Optional[str] = None,
+ |      use_ttp: bool = False,
+ |      ttp_template: Optional[str] = None,
+ |      use_genie: bool = False,
+ |      cmd_verify: bool = True,
+ |      raise_parsing_error: bool = False
+ |  ) -> Union[str, List[Any], Dict[str, Any]]
+ |      Execute command_string on the SSH channel using a pattern-based mechanism. Generally
+ |      used for show commands. By default this method will keep waiting to receive data until the
+ |      network device prompt is detected. The current network device prompt will be determined
+ |      automatically.
+ |
+ |      :param command_string: The command to be executed on the remote device.
+ |
+ |      :param expect_string: Regular expression pattern to use for determining end of output.
+ |          If left blank will default to being based on router prompt.
+ |
+ |      :param read_timeout: Maximum time to wait looking for pattern. Will raise ReadTimeout
+ |          if timeout is exceeded.
+ |
+ |      :param delay_factor: Deprecated in Netmiko 4.x. Will be eliminated in Netmiko 5.
+ |
+ |      :param max_loops: Deprecated in Netmiko 4.x. Will be eliminated in Netmiko 5.
+ |
+ |      :param auto_find_prompt: Use find_prompt() to override base prompt
+ |
+ |      :param strip_prompt: Remove the trailing router prompt from the output (default: True).
+ |
+ |      :param strip_command: Remove the echo of the command from the output (default: True).
+ |
+ |      :param normalize: Ensure the proper enter is sent at end of command (default: True).
+ |
+ |      :param use_textfsm: Process command output through TextFSM template (default: False).
+ |
+ |      :param textfsm_template: Name of template to parse output with; can be fully qualified
+ |          path, relative path, or name of file in current directory. (default: None).
+ |
+ |      :param use_ttp: Process command output through TTP template (default: False).
+ |
+ |      :param ttp_template: Name of template to parse output with; can be fully qualified
+ |          path, relative path, or name of file in current directory. (default: None).
+ |
+ |      :param use_genie: Process command output through PyATS/Genie parser (default: False).
+ |
+ |      :param cmd_verify: Verify command echo before proceeding (default: True).
+ |
+ |      :param raise_parsing_error: Raise exception when parsing output to structured data fails.
+ |
+ |  sseenndd__ccoommmmaanndd__eexxppeecctt(self, *args: Any, **kwargs: Any) -> Union[str, List[Any], Dict[str, Any]]
+ |      Support previous name of send_command method.
+ |
+ |  sseenndd__ccoommmmaanndd__ttiimmiinngg(
+ |      self,
+ |      command_string: str,
+ |      last_read: float = 2.0,
+ |      read_timeout: float = 120.0,
+ |      delay_factor: Optional[float] = None,
+ |      max_loops: Optional[int] = None,
+ |      strip_prompt: bool = True,
+ |      strip_command: bool = True,
+ |      normalize: bool = True,
+ |      use_textfsm: bool = False,
+ |      textfsm_template: Optional[str] = None,
+ |      use_ttp: bool = False,
+ |      ttp_template: Optional[str] = None,
+ |      use_genie: bool = False,
+ |      cmd_verify: bool = False,
+ |      raise_parsing_error: bool = False
+ |  ) -> Union[str, List[Any], Dict[str, Any]]
+ |      Execute command_string on the SSH channel using a delay-based mechanism. Generally
+ |      used for show commands.
+ |
+ |      :param command_string: The command to be executed on the remote device.
+ |
+ |      :param last_read: Time waited after end of data
+ |
+ |      :param read_timeout: Absolute timer for how long Netmiko should keep reading data on
+ |          the channel (waiting for there to be no new data). Will raise ReadTimeout if this
+ |          timeout expires. A read_timeout value of 0 will cause the read-loop to never timeout
+ |          (i.e. Netmiko will keep reading indefinitely until there is no new data and last_read
+ |          passes).
+ |
+ |      :param delay_factor: Deprecated in Netmiko 4.x. Will be eliminated in Netmiko 5.
+ |
+ |      :param max_loops: Deprecated in Netmiko 4.x. Will be eliminated in Netmiko 5.
+ |
+ |      :param strip_prompt: Remove the trailing router prompt from the output (default: True).
+ |
+ |      :param strip_command: Remove the echo of the command from the output (default: True).
+ |
+ |      :param normalize: Ensure the proper enter is sent at end of command (default: True).
+ |
+ |      :param use_textfsm: Process command output through TextFSM template (default: False).
+ |
+ |      :param textfsm_template: Name of template to parse output with; can be fully qualified
+ |          path, relative path, or name of file in current directory. (default: None).
+ |
+ |      :param use_ttp: Process command output through TTP template (default: False).
+ |
+ |      :param ttp_template: Name of template to parse output with; can be fully qualified
+ |          path, relative path, or name of file in current directory. (default: None).
+ |
+ |      :param use_genie: Process command output through PyATS/Genie parser (default: False).
+ |
+ |      :param cmd_verify: Verify command echo before proceeding (default: False).
+ |
+ |      :param raise_parsing_error: Raise exception when parsing output to structured data fails.
+ |
+ |  sseenndd__ccoonnffiigg__ffrroomm__ffiillee(
+ |      self,
+ |      config_file: Union[str, bytes, 'PathLike[Any]'],
+ |      **kwargs: Any
+ |  ) -> str
+ |      Send configuration commands down the SSH channel from a file.
+ |
+ |      The file is processed line-by-line and each command is sent down the
+ |      SSH channel.
+ |
+ |      **kwargs are passed to send_config_set method.
+ |
+ |      :param config_file: Path to configuration file to be sent to the device
+ |
+ |      :param kwargs: params to be sent to send_config_set method
+ |
+ |  sseenndd__ccoonnffiigg__sseett(
+ |      self,
+ |      config_commands: Union[str, Sequence[str], Iterator[str], TextIO, None] = None,
+ |      *,
+ |      exit_config_mode: bool = True,
+ |      read_timeout: Optional[float] = None,
+ |      delay_factor: Optional[float] = None,
+ |      max_loops: Optional[int] = None,
+ |      strip_prompt: bool = False,
+ |      strip_command: bool = False,
+ |      config_mode_command: Optional[str] = None,
+ |      cmd_verify: bool = True,
+ |      enter_config_mode: bool = True,
+ |      error_pattern: str = '',
+ |      terminator: str = '#',
+ |      bypass_commands: Optional[str] = None
+ |  ) -> str
+ |      Send configuration commands down the SSH channel.
+ |
+ |      config_commands is an iterable containing all of the configuration commands.
+ |      The commands will be executed one after the other.
+ |
+ |      Automatically exits/enters configuration mode.
+ |
+ |      :param config_commands: Multiple configuration commands to be sent to the device
+ |
+ |      :param exit_config_mode: Determines whether or not to exit config mode after complete
+ |
+ |      :param delay_factor: Deprecated in Netmiko 4.x. Will be eliminated in Netmiko 5.
+ |
+ |      :param max_loops: Deprecated in Netmiko 4.x. Will be eliminated in Netmiko 5.
+ |
+ |      :param strip_prompt: Determines whether or not to strip the prompt
+ |
+ |      :param strip_command: Determines whether or not to strip the command
+ |
+ |      :param read_timeout: Absolute timer to send to read_channel_timing. Also adjusts
+ |      read_timeout in read_until_pattern calls.
+ |
+ |      :param config_mode_command: The command to enter into config mode
+ |
+ |      :param cmd_verify: Whether or not to verify command echo for each command in config_set
+ |
+ |      :param enter_config_mode: Do you enter config mode before sending config commands
+ |
+ |      :param error_pattern: Regular expression pattern to detect config errors in the
+ |      output.
+ |
+ |      :param terminator: Regular expression pattern to use as an alternate terminator in certain
+ |      situations.
+ |
+ |      :param bypass_commands: Regular expression pattern indicating configuration commands
+ |      where cmd_verify is automatically disabled.
+ |
+ |  sseenndd__mmuullttiilliinnee(
+ |      self,
+ |      commands: Sequence[Union[str, List[str]]],
+ |      multiline: bool = True,
+ |      **kwargs: Any
+ |  ) -> str
+ |      commands should either be:
+ |
+ |      commands = [[cmd1, expect1], [cmd2, expect2], ...]]
+ |
+ |      Or
+ |
+ |      commands = [cmd1, cmd2, cmd3, ...]
+ |
+ |      Any expect_string that is a null-string will use pattern based on
+ |      device's prompt (unless expect_string argument is passed in via
+ |      kwargs.
+ |
+ |  sseenndd__mmuullttiilliinnee__ttiimmiinngg(
+ |      self,
+ |      commands: Sequence[str],
+ |      multiline: bool = True,
+ |      **kwargs: Any
+ |  ) -> str
+ |
+ |  sseett__tteerrmmiinnaall__wwiiddtthh(
+ |      self,
+ |      command: str = '',
+ |      delay_factor: Optional[float] = None,
+ |      cmd_verify: bool = False,
+ |      pattern: Optional[str] = None
+ |  ) -> str
+ |      CLI terminals try to automatically adjust the line based on the width of the terminal.
+ |      This causes the output to get distorted when accessed programmatically.
+ |
+ |      Set terminal width to 511 which works on a broad set of devices.
+ |
+ |      :param command: Command string to send to the device
+ |
+ |      :param delay_factor: Deprecated in Netmiko 4.x. Will be eliminated in Netmiko 5.
+ |
+ |  ssppeecciiaall__llooggiinn__hhaannddlleerr(self, delay_factor: float = 1.0) -> None
+ |      Handler for devices like WLC, Extreme ERS that throw up characters prior to login.
+ |
+ |  ssttrriipp__aannssii__eessccaappee__ccooddeess(self, string_buffer: str) -> str
+ |      Remove any ANSI (VT100) ESC codes from the output
+ |
+ |      http://en.wikipedia.org/wiki/ANSI_escape_code
+ |
+ |      Note: this does not capture ALL possible ANSI Escape Codes only the ones
+ |      that have been encountered
+ |
+ |      Current codes that are filtered:
+ |      ESC = '' or chr(27)
+ |      ESC = is the escape character [^ in hex ('')
+ |      ESC[24;27H   Position cursor
+ |      ESC[?25h     Show the cursor
+ |      ESC[E        Next line (HP does ESC-E)
+ |      ESC[K        Erase line from cursor to the end of line
+ |      ESC[2K       Erase entire line
+ |      ESC[1;24r    Enable scrolling from start to row end
+ |      ESC[?6l      Reset mode screen with options 640 x 200 monochrome (graphics)
+ |      ESC[?7l      Disable line wrapping
+ |      ESC[2J       Code erase display
+ |      ESC[00;32m   Color Green (30 to 37 are different colors)
+ |      ESC[6n       Get cursor position
+ |      ESC[1D       Move cursor position leftward by x characters (1 in this case)
+ |      ESC[9999B    Move cursor down N-lines (very large value is attempt to move to the
+ |                   very bottom of the screen)
+ |      ESC[c        Query Device (used by MikroTik in 'Safe-Mode')
+ |      ESC[2004h    Enable bracketed paste mode
+ |      ESC[2004l    Disable bracketed paste mode
+ |
+ |      :param string_buffer: The string to be processed to remove ANSI escape codes
+ |      :type string_buffer: str
+ |
+ |  ssttrriipp__ccoommmmaanndd(self, command_string: str, output: str) -> str
+ |      Strip command_string from output string
+ |
+ |      Cisco IOS adds backspaces into output for long commands (i.e. for commands that line wrap)
+ |
+ |      :param command_string: The command string sent to the device
+ |      :type command_string: str
+ |
+ |      :param output: The returned output as a result of the command string sent to the device
+ |      :type output: str
+ |
+ |  ssttrriipp__pprroommpptt(self, a_string: str) -> str
+ |      Strip the trailing router prompt from the output.
+ |
+ |      :param a_string: Returned string from device
+ |      :type a_string: str
+ |
+ |  wwrriittee__cchhaannnneell(self, out_data: str) -> None
+ |      Generic method that will write data out the channel.
+ |
+ |      :param out_data: data to be written to the channel
+ |      :type out_data: str
+ |
+ |  ----------------------------------------------------------------------
+ |  Static methods inherited from netmiko.base_connection.BaseConnection:
+ |
+ |  ssttrriipp__bbaacckkssppaacceess(output: str) -> str
+ |      Strip any backspace characters out of the output.
+ |
+ |      :param output: Output obtained from a remote network device.
+ |      :type output: str
+ |
+ |  ----------------------------------------------------------------------
+ |  Data descriptors inherited from netmiko.base_connection.BaseConnection:
+ |
+ |  ____ddiicctt____
+ |      dictionary for instance variables
+ |
+ |  ____wweeaakkrreeff____
+ |      list of weak references to the object

@@ -1,0 +1,4 @@
+Help on function ConnectHandler in module netmiko.ssh_dispatcher
+
+CCoonnnneeccttHHaannddlleerr(*args: Any, **kwargs: Any) -> BaseConnection
+    Factory function selects the proper class and creates object based on device_type.
